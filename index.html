@@ -21,6 +21,8 @@ input,select,textarea{font:inherit}
 .inquiry-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"name phone" "email date" "venue hours" "inquiry inquiry" "message message" "send send";gap:18px 20px}
 @media (max-width:900px){.inquiry-form{grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "email" "phone" "venue" "date" "hours" "inquiry" "message" "send"}}
 @media (max-width:760px){.cover-img{object-position:72% center !important;opacity:.5}.about-text,.contact-text{max-width:100%}.about-img{width:100% !important;opacity:.22 !important}.contact-img{opacity:.35}}
+.swipe-hint{display:none;margin:14px 0 0;text-align:center;font-size:10px;font-weight:400;letter-spacing:.28em;text-transform:uppercase;color:#8A7A66}
+@media (max-width:760px){html,body{overflow-x:hidden}.site-nav{flex-direction:column;align-items:flex-start !important;gap:2px !important}.nav-links{flex-wrap:nowrap !important;width:100%;justify-content:space-between;gap:0 8px !important;font-size:10px !important;letter-spacing:.14em !important}.nav-links a{white-space:nowrap}.nav-long{display:none}.values{font-size:10px !important;letter-spacing:.2em !important;white-space:nowrap}.values span{margin:0 .45em !important}.swipe{display:flex !important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-left:-20px !important;margin-right:-20px !important;padding:0 20px 6px !important;scroll-padding:0 20px;width:auto !important;max-width:none !important}.swipe::-webkit-scrollbar{display:none}.swipe>*{flex:0 0 78%;scroll-snap-align:start}.swipe-hint{display:block}}
 </style>
 </head>
 <body>
@@ -28,14 +30,14 @@ input,select,textarea{font:inherit}
 
   <div id="top" style="position: relative; overflow: hidden; background: #0A0705; min-height: max(660px, 56.25vw); display: flex; flex-direction: column">
     <img class="cover-img" src="images/hero-eye.jpg" alt="A close-up of a hazel eye with dappled light and shadow across the skin" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center">
-    <nav aria-label="Main" style="position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; padding: 16px clamp(20px, 5vw, 72px); background: linear-gradient(to bottom, rgba(10, 7, 5, 0.72), rgba(10, 7, 5, 0))">
+    <nav class="site-nav" aria-label="Main" style="position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; padding: 16px clamp(20px, 5vw, 72px); background: linear-gradient(to bottom, rgba(10, 7, 5, 0.72), rgba(10, 7, 5, 0))">
       <a href="#top" style="display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font-size: 14px; font-weight: 400; letter-spacing: 0.3em; text-transform: uppercase">Lahze Studio <span aria-hidden="true">·</span> <span lang="fa" style="font-family: 'Noto Nastaliq Urdu', serif; letter-spacing: 0; text-transform: none; line-height: 2">لحظه</span></a>
-      <div style="display: flex; flex-wrap: wrap; gap: 0 32px; font-size: 12px; font-weight: 400; letter-spacing: 0.24em; text-transform: uppercase">
+      <div class="nav-links" style="display: flex; flex-wrap: wrap; gap: 0 32px; font-size: 12px; font-weight: 400; letter-spacing: 0.24em; text-transform: uppercase">
         <a href="#about" style="text-decoration: none; min-height: 44px; display: flex; align-items: center">About</a>
         <a href="#experiences" style="text-decoration: none; min-height: 44px; display: flex; align-items: center">Work</a>
         <a href="#notes" style="text-decoration: none; min-height: 44px; display: flex; align-items: center">Love Notes</a>
         <a href="#contact" style="text-decoration: none; min-height: 44px; display: flex; align-items: center">Contact</a>
-        <a href="packages.html" style="text-decoration: none; min-height: 44px; display: flex; align-items: center">Experiential Packages</a>
+        <a href="packages.html" style="text-decoration: none; min-height: 44px; display: flex; align-items: center"><span class="nav-long">Experiential&nbsp;</span>Packages</a>
       </div>
     </nav>
     <header style="position: relative; flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; padding: 24px clamp(20px, 7.4vw, 124px) 40px">
@@ -44,7 +46,7 @@ input,select,textarea{font:inherit}
       <p style="margin: 36px 0; font-size: clamp(13px, 1.1vw, 17px); letter-spacing: 0.34em; text-transform: uppercase">The art of noticing</p>
       <div style="width: 64px; height: 1px; background: #C4B5A0"></div>
     </header>
-    <p style="position: relative; align-self: center; margin: 0 0 22px; padding: 0 16px; text-align: center; font-size: 12px; font-weight: 400; letter-spacing: 0.34em; text-transform: uppercase; color: #C4B5A0">Presence <span aria-hidden="true" style="margin: 0 0.9em">·</span> Authenticity <span aria-hidden="true" style="margin: 0 0.9em">·</span> Connection</p>
+    <p class="values" style="position: relative; align-self: center; margin: 0 0 22px; padding: 0 16px; text-align: center; font-size: 12px; font-weight: 400; letter-spacing: 0.34em; text-transform: uppercase; color: #C4B5A0">Presence <span aria-hidden="true" style="margin: 0 0.9em">·</span> Authenticity <span aria-hidden="true" style="margin: 0 0.9em">·</span> Connection</p>
     <a href="#philosophy" aria-label="Scroll to the philosophy" style="position: relative; align-self: center; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 16px 24px; text-decoration: none; font-size: 12px; font-weight: 400; letter-spacing: 0.3em; text-transform: uppercase">
       <svg width="18" height="10" viewBox="0 0 18 10" aria-hidden="true" fill="none" stroke="#F1E8DC" stroke-width="1"><path d="M1 1l8 8 8-8"></path></svg>
     </a>
@@ -69,7 +71,7 @@ input,select,textarea{font:inherit}
         <h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-style: italic; font-size: clamp(40px, 4.8vw, 72px); line-height: 1.1">The Collection</h2>
         <p style="margin: 20px auto 0; max-width: 480px; font-size: 13px; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; color: #C4B5A0">Moments kept, not captured.</p>
       </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 12px">
+      <div class="swipe" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 12px">
         <a id="experiences-row" href="https://www.instagram.com/reel/DeA17Ecy962/" style="display: flex; flex-direction: column; background: #1E1813; text-decoration: none">
           <img src="images/collection-experiences.jpg" alt="A sunlit whitewashed terrace with a clay amphora, a driftwood-pole fence, wild grasses, and a thatched canopy framing pine trees" style="display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; object-position: center 50%">
           <div style="flex: 1; display: flex; flex-direction: column; padding: 20px 20px 18px">
@@ -124,6 +126,7 @@ input,select,textarea{font:inherit}
         </div>
       </div>
 
+      <p class="swipe-hint">Swipe to see more →</p>
       <a href="https://www.instagram.com/lahzestudio_" style="display: flex; justify-content: center; align-items: center; min-height: 44px; margin-top: 40px; font-size: 13px; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase">More on Instagram</a>
     </div>
   </section>
